@@ -29,9 +29,7 @@ algorithm = st.sidebar.selectbox(
     ["AES"]
 )
 
-st.sidebar.info(
-    "AES-256 encryption is currently enabled."
-)
+st.sidebar.info("AES-256 encryption is currently enabled.")
 
 # Main Layout
 left_col, right_col = st.columns(2)
@@ -53,17 +51,6 @@ with left_col:
         "Encrypt Text"
     )
 
-# Right Pannel (output)
-with right_col:
-    st.subheader("Output")
-    if st.session_state.encrypted_text:
-        st.text_area(
-            "Encrypted Output",
-            st.session_state.encrypted_text,
-            height = 250,
-            disabled = True
-        )
-
 # Encryption logic
 if encrypt_button:
     if not plain_text.strip():
@@ -78,11 +65,20 @@ if encrypt_button:
                 secret_key
             )
             st.session_state.encrypted_text = encrypted_result
-            st.rerun()
             st.success("Text encrypted successfully.")
 
         except Exception as error:
             st.error(str(error))
+
+# Right Pannel (output)
+with right_col:
+    st.subheader("Output")
+    st.text_area(
+        "Encrypted Output",
+        st.session_state.encrypted_text,
+        height = 250,
+        disabled = True
+        )
 
 # Divider
 st.divider()
@@ -92,34 +88,18 @@ decrypt_left_col, decrypt_right_col = st.columns(2)
 
 # Left Pannel (input)
 with decrypt_left_col:
-
     st.subheader("Decrypt text")
-
     encrypted_input = st.text_area(
         "Enter Encrypted Text",
         height = 250,
         placeholder = "Paste Encrypted Text here..."
     )
-
     decrypt_key = st.text_input(
         "Enter Decryption Key",
         type = "password",
         placeholder = "Enter decryption Key"
     )
-
     decrypt_button = st.button("Decrypt Text")
-
-# Right Pannel (output)
-with decrypt_right_col:
-
-    st.subheader("Output")
-
-    st.text_area(
-        "Decrypted Text",
-        st.session_state.decrypted_text,
-        height = 250,
-        disabled = True
-    )
 
 # Decryption Logic 
 if decrypt_button:
@@ -132,18 +112,26 @@ if decrypt_button:
 
     else:
         try:
-
             decrypted_result = decrypt_aes(
                 encrypted_input,
                 decrypt_key
             )
-
             st.session_state.decrypted_text = decrypted_result
-
             st.success("Text Decrypted Successfully.")
-
-            st.rerun()
 
         except Exception as error:
             st.error(f"Decryption failed: {str(error)}")
+
+
+# Right Pannel (output)
+with decrypt_right_col:
+    st.subheader("Output")
+    st.text_area(
+        "Decrypted Text",
+        st.session_state.decrypted_text,
+        height = 250,
+        disabled = True
+    )
+
+
 
