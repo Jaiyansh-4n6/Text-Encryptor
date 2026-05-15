@@ -1,5 +1,6 @@
 import streamlit as st
 from Encryption.aes_handler import encrypt_aes, decrypt_aes
+from Encryption.des_handler import encrypt_des, decrypt_des
 
 if "encrypted_text" not in st.session_state:
     st.session_state.encrypted_text = ""
@@ -26,10 +27,13 @@ st.sidebar.header("Encryption Settings")
 
 algorithm = st.sidebar.selectbox(
     "Select Algorithm",
-    ["AES"]
+    ["AES", "DES"]
 )
 
-st.sidebar.info("AES-256 encryption is currently enabled.")
+if algorithm =="AES":
+    st.sidebar.info("AES-256 is Currently Enabled.")
+elif algorithm =="DES":
+    st.sidebar.warning("DES is Currently Enabled but it is outdated and less secure ")
 
 # Main Layout
 left_col, right_col = st.columns(2)
@@ -60,10 +64,16 @@ if encrypt_button:
 
     else:
         try:
-            encrypted_result = encrypt_aes(
+            if algorithm == "AES":
+                encrypted_result = encrypt_aes(
                 plain_text,
                 secret_key
             )
+            elif algorithm ==  "DES":
+                encrypted_result = encrypt_des(
+                    plain_text,
+                    secret_key
+                )
             st.session_state.encrypted_text = encrypted_result
             st.success("Text encrypted successfully.")
 
@@ -112,10 +122,16 @@ if decrypt_button:
 
     else:
         try:
-            decrypted_result = decrypt_aes(
+            if algorithm == "AES":
+                decrypted_result = decrypt_aes(
                 encrypted_input,
                 decrypt_key
             )
+            elif algorithm == "DES":
+                decrypted_result = decrypt_des(
+                    encrypted_input,
+                    decrypt_key
+                )
             st.session_state.decrypted_text = decrypted_result
             st.success("Text Decrypted Successfully.")
 
