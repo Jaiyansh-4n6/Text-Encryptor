@@ -108,7 +108,7 @@ if decrypt_button:
         st.error("Please Enter Encrypted Text!")
 
     elif not decrypt_key.strip():
-        st.error("Please ENter a Decryption Key")
+        st.error("Please Enter a Decryption Key!")
 
     else:
         try:

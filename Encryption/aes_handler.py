@@ -29,14 +29,25 @@ def encrypt_aes(plain_text: str, user_key: str) -> str:     # plain text -> encr
 def decrypt_aes(encrypted_text: str, user_key: str) -> str:     # encrypted text -> decrypted plain text
     try:
         aes_key = generate_aes_key(user_key)
-        combined_data = base64.b64decode(encrypted_text)
+
+        try:
+            combined_data = base64.b64decode(encrypted_text)
+        except Exception:
+            raise Exception("Corrupted Data")
+        
         iv = combined_data[:16]
         encrypted_bytes = combined_data[16:]
         cipher = AES.new(aes_key, AES.MODE_CBC, iv)
-        decrypted_data = unpad(cipher.decrypt(encrypted_bytes), AES.block_size)
+        
+        try:
+            decrypted_data = unpad(cipher.decrypt(encrypted_bytes), AES.block_size)
+        except Exception:
+            raise Exception("Invalid Decryption Key ")
         return decrypted_data.decode()
+    except Exception as error:
+        raise Exception(str(error))
+
     
-    except Exception:
-        raise Exception("Invalid key or Corrupted encrypted Data")
+
 
 
