@@ -225,7 +225,6 @@ RSA is intended for secure communication and short encrypted messages.
 # 🚀 Future Improvements
 
 * Hybrid RSA + AES encryption
-* File encryption support
 * Download generated RSA keys
 
 ---
