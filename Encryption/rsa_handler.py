@@ -1,15 +1,15 @@
-from Crypto.Cipher import RSA
+from Crypto.PublicKey import RSA
 from Crypto.Cipher import PKCS1_OAEP
 
 import base64
 
-#Generate RSA Key pair
+# Generate RSA Key pair
 
-def generate_rsa_key():
+def generate_rsa_keys():
     try:
         key = RSA.generate(2048)   # generate 2048-bit RSA key pair
         private_key = key.export_key().decode()    # export private key
-        public_key = key.publickey().export_key().decode   # export public key
+        public_key = key.publickey().export_key().decode()   # export public key
         return public_key, private_key
     except Exception as error:
         raise Exception(f"RSA key Generation Error: {str(error)}")
@@ -27,7 +27,7 @@ def encrypt_rsa(plain_text: str, public_key: str) -> str:        # plain text ->
     except ValueError:
         raise Exception("Invalid Public Key!")
     except Exception as error:
-        raise Exception(f"RSA Enctyption Error: {str(error)}")
+        raise Exception(f"RSA Encryption Error: {str(error)}")
 
 # Decryption Using RSA
 

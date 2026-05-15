@@ -41,8 +41,8 @@ def decrypt_aes(encrypted_text: str, user_key: str) -> str:     # encrypted text
         
         try:
             decrypted_data = unpad(cipher.decrypt(encrypted_bytes), AES.block_size)
-        except Exception:
-            raise Exception("Invalid Decryption Key ")
+        except ValueError:
+            raise Exception("Invalid Decryption Key")
         return decrypted_data.decode()
     except Exception as error:
         raise Exception(str(error))
