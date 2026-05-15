@@ -8,14 +8,14 @@ import hashlib
 # Generate Secure AES keys 
 
 def generate_aes_key(user_key: str) -> bytes:
-    return hashlib.sha256(user_key.encode()).digest()  # user provide ky -> 32-byte AES key (using sha256 hashing )
+    return hashlib.sha256(user_key.encode()).digest()  # user provide key -> 32-byte AES key (using sha256 hashing )
 
 # Encryption using AES 
 
-def encrypt_aes(plain_text: str, user_key: str) -> str:     # plain text -> encryptes base64 data 
+def encrypt_aes(plain_text: str, user_key: str) -> str:     # plain text -> encrypted base64 data 
     try:
         aes_key = generate_aes_key(user_key)   # generate AES key
-        iv = get_random_bytes(16)              # generate randome iv 
+        iv = get_random_bytes(16)              # generate random iv 
         cipher = AES.new(aes_key, AES.MODE_CBC, iv)   #create AES cipher with generated key
         encrypted_bytes = cipher.encrypt(pad(plain_text.encode(), AES.block_size))     # encrypt the text and pad to fit in the AES block
         combined_data = iv + encrypted_bytes       # combine iv and encrypted data to store together    (iv stored for decryption)
