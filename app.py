@@ -36,6 +36,30 @@ algorithm = st.sidebar.selectbox(
     "Select Algorithm",
     ["AES", "DES", "RSA"]
 )
+ # clear old input/output after witching algorithms 
+if "previous_algorithm" not in st.session_state:
+    st.session_state.previous_algorithm = algorithm
+
+if st.session_state.previous_algorithm != algorithm:
+
+    # Clear outputs
+    st.session_state.encrypted_text = ""
+    st.session_state.decrypted_text = ""
+
+    # Clear AES/DES keys
+    st.session_state.secret_key = ""
+    st.session_state.decrypt_key = ""
+
+    # Clear RSA keys
+    st.session_state.public_key = ""
+    st.session_state.private_key = ""
+
+    # Clear text inputs
+    st.session_state.plain_text = ""
+    st.session_state.encrypted_input = ""
+
+    # Update algorithm tracker
+    st.session_state.previous_algorithm = algorithm
 
 if algorithm =="AES":
     st.sidebar.info("AES-256 Encryption is Currently Enabled.")
@@ -64,16 +88,16 @@ if algorithm == "RSA":
     with rsa_left_col:
         st.text_area(
             "Public Key",
-            st.session_state.public_key,
-            height = 250
+            height = 250,
+            key = "public_key"
         )
 
     with rsa_right_col:
 
         st.text_area(
             "Private Key",
-            st.session_state.private_key,
-            height = 250
+            height = 250,
+            key = "private_key"
         )
 
 # Main Layout
@@ -82,20 +106,22 @@ left_col, right_col = st.columns(2)
 # Left Pannel (input)
 with left_col:
     if algorithm == "RSA":
-        st.sbheader("RSA Encryption")
+        st.subheader("RSA Encryption")
     else:
         st.subheader("Input")
     
     plain_text = st.text_area(
         "Enter Text",
         height = 250,
-        placeholder = "Type Your Text here..."
+        placeholder = "Type Your Text here...",
+        key = "plain_text"
     )
     if algorithm != "RSA":
         secret_key = st.text_input(
         "Enter Secret Key",
         type = "password",
-        placeholder = "Enter Secure Encryption Key"
+        placeholder = "Enter Secure Encryption Key",
+        key = "secret_key"
     )
         
     encrypt_button = st.button(
@@ -166,13 +192,15 @@ with decrypt_left_col:
     encrypted_input = st.text_area(
         "Enter Encrypted Text",
         height = 250,
-        placeholder = "Paste Encrypted Text here..."
+        placeholder = "Paste Encrypted Text here...",
+        key = "encrypted_input"
     )
     if algorithm != "RSA":
-        decrypt_key  = st.text_input(
+        decrypt_key = st.text_input(
             "Enter Decryption Key",
-            type = "Password",
-            placeholder = "Enter DecryptionKey"
+            type = "password",
+            placeholder = "Enter DecryptionKey",
+            key = "decrypt_key"
         )
     decrypt_button = st.button("Decrypt Text")
 
