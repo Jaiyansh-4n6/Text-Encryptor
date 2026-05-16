@@ -61,7 +61,7 @@ if algorithm =="AES":
 
 elif algorithm =="DES":
     st.sidebar.success("DES Encryption is Currently Enabled ")
-    st.sidebar.info("DES algorithm is outdated and less secure ")
+    st.sidebar.warning("DES algorithm is outdated and less secure ")
 
 elif algorithm == "RSA":
     st.sidebar.success("RSA Encryption is currently enabled")
