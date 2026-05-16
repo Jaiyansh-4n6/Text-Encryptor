@@ -263,3 +263,4 @@ with decrypt_right_col:
 
 # Footer info
 st.divider()
+st.markdown("""Made By Jaiyansh Dhaulakhandi""")
