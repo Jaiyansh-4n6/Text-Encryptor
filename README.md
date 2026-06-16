@@ -80,7 +80,7 @@ Text-Encryption-Tool/
 ## 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Jaiyansh12/Text-Encryptor.git
+git clone https://github.com/Jaiyansh-4n6/Text-Encryptor.git
 ```
 
 ---
